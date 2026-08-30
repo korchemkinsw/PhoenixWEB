@@ -20,8 +20,8 @@ export const StyledBigImage = styled.div`
   }
   button {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: 5px;
+    right: 5px;
     width: 30px;
     height: 30px;
     font-size: 24px;

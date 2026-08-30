@@ -4,8 +4,6 @@ import ResponseTeam from "/src/components/blocks/responseteam/responseteam";
 import { StyledWrapper } from "./styles";
 import api from "/src/api";
 
-import { response_list } from "/src/mocks/group-response.js";
-
 export default function ResponsePage () {
   const { id } = useParams()
   const [error, setError] = useState(null)

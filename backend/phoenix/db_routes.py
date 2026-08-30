@@ -5,14 +5,14 @@ class DBRouter (object):
     if model._meta.app_label == 'pult4db':
       return 'pult4db'
     if model._meta.app_label == 'pult4db_archives':
-      return 'pult4db_archives'
+      return 'archives'
     return 'pult4db'
   
   def db_for_write(self, model, **hints):
     if model._meta.app_label == 'pult4db':
       return 'pult4db'
     if model._meta.app_label == 'pult4db_archives':
-      return 'pult4db_archives'
+      return 'archives'
     return 'pult4db'
   
   def allow_relation(self, obj1, obj2, **hints):

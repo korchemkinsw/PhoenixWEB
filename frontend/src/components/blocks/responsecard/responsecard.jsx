@@ -14,19 +14,10 @@ import {
   } from "./styles";
 
 export default function ResponseCard ({company}) {  
-  const [text, srtText] = useState('');
   const [isCopied, setIsCopied] = useState(false);
   const onCopyText = () => {
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 1500);
-  }
-  const handleCopy = async (textCopy) => {
-    try {
-      await navigator.clipboard.writeText(textCopy)
-    }
-    catch (error) {
-      console.error(error)
-    }
   }
 
   const regGPS = /[5-6]\d[\.\,]\d+[\s\.\,]+[2-3]\d[\.\,]\d+/

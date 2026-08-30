@@ -14,5 +14,8 @@ export const GlobalStyle = createGlobalStyle`
     position: relative;
     margin-left: auto;
     margin-right: auto;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
     }
     `;

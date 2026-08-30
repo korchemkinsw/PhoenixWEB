@@ -12,6 +12,31 @@ class Areas(models.Model):
     def __str__(self):
         return f'{self.area_name}'
     
+class Central(models.Model):
+    panel = models.OneToOneField('Panel', models.DO_NOTHING, primary_key=True, db_comment='Panel.Panel_id')
+    central_id = models.CharField(db_column='Central_id', unique=True, max_length=15, db_comment='Передаваемый номер')  # Field name made lowercase.
+    device = models.ForeignKey('Typedevices', models.DO_NOTHING, db_column='Device_id', blank=True, null=True, db_comment='TypeDevices.Device_id')  # Field name made lowercase.
+    phonenumber = models.CharField(db_column='PhoneNumber', max_length=15, blank=True, null=True, db_comment='Номер телефона')  # Field name made lowercase.
+    mainpower = models.BooleanField(db_column='MainPower', blank=True, null=True, db_comment='Основное питание: 1 - есть; 0 ')  # Field name made lowercase.
+    backuppower = models.BooleanField(db_column='BackupPower', blank=True, null=True, db_comment='Резервное питание: 1 - есть; 0')  # Field name made lowercase.
+    mptime = models.DateTimeField(db_column='MPTime', blank=True, null=True, db_comment='Время последнего изменения сос')  # Field name made lowercase.
+    bptime = models.DateTimeField(db_column='BPTime', blank=True, null=True, db_comment='Время последнего изменения сос')  # Field name made lowercase.
+    lasttest = models.DateTimeField(db_column='LastTest', blank=True, null=True, db_comment='Время последнего теста')  # Field name made lowercase.
+    testtimeout = models.DateTimeField(db_column='TestTimeout', blank=True, null=True, db_comment='Период тестирования')  # Field name made lowercase.
+    codegroup = models.IntegerField(db_column='CodeGroup', blank=True, null=True, db_comment='Набор кодов')  # Field name made lowercase.
+    typetest = models.IntegerField(db_column='typeTest', blank=True, null=True, db_comment='Тип тестирования: 0 - 1 раз в ')  # Field name made lowercase.
+    statusz1 = models.BooleanField(db_column='StatusZ1', blank=True, null=True, db_comment='Был ли сгенерирован код Z1: 1 ')  # Field name made lowercase.
+    npack = models.IntegerField(db_column='Npack', blank=True, null=True, db_comment='Номер пакета от прибора (тольк')  # Field name made lowercase.
+    alarmdelay = models.IntegerField(db_column='AlarmDelay', blank=True, null=True)  # Field name made lowercase.
+    lastopenalarmtime = models.DateTimeField(db_column='LastOpenAlarmTime', blank=True, null=True)  # Field name made lowercase.
+    alarmcode = models.CharField(db_column='AlarmCode', max_length=10, blank=True, null=True)  # Field name made lowercase.
+    testtimeoutclose = models.DateTimeField(db_column='TestTimeOutClose', blank=True, null=True)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'Central'
+        db_table_comment = 'ППК'
+    
 class Channeltypes(models.Model):
     channeltype_id = models.AutoField(db_column='ChannelType_id', primary_key=True, db_comment='ID')  # Field name made lowercase.
     channeltype = models.CharField(db_column='ChannelType', unique=True, max_length=100, blank=True, null=True, db_comment='Режим работы прибора')  # Field name made lowercase.
@@ -110,6 +135,21 @@ class Groupresponsecategory(models.Model):
     class Meta:
         managed = False
         db_table = 'GroupResponseCategory'
+
+class GroupresponseGroup(models.Model):
+    id = models.AutoField(db_comment='ID', primary_key=True)
+    group_id = models.IntegerField(db_column='Group_id', db_comment='GroupResponse.Group_id')  # Field name made lowercase. The composite primary key (Group_id, Panel_id, group_) found, that is not supported. The first column is selected.
+    panel = models.ForeignKey('Groups', models.DO_NOTHING, db_column='Panel_id', db_comment='Groups.Panel_id')  # Field name made lowercase.
+    group_field = models.ForeignKey('Groups', models.DO_NOTHING, db_column='group_', related_name='groupresponsegroup_group_field_set', db_comment='Groups.Group_')  # Field renamed because it ended with '_'.
+    starttime = models.DateTimeField(db_column='StartTime', blank=True, null=True, db_comment='Начало работы')  # Field name made lowercase.
+    endtime = models.DateTimeField(db_column='EndTime', blank=True, null=True, db_comment='Конец работы')  # Field name made lowercase.
+    maingroup = models.BooleanField(db_column='MainGroup', blank=True, null=True, db_comment='1 - Основная; 0 - Резервная')  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'GroupResponse_Group'
+        unique_together = (('group_id', 'panel', 'group_field'),)
+        db_table_comment = 'Группы реагирования для выезда'
 
 class Groups(models.Model):
     panel = models.OneToOneField('Panel', models.DO_NOTHING, db_column='Panel_id', primary_key=True, db_comment='Panel.Panel_id')  # Field name made lowercase. The composite primary key (Panel_id, Group_) found, that is not supported. The first column is selected.
@@ -319,6 +359,100 @@ class Pults(models.Model):
     
     def __str__(self):
         return f'{self.pult_name}'
+    
+class Responsibleemail(models.Model):
+    responsibleemail_id = models.AutoField(db_column='ResponsibleEmail_id', primary_key=True)  # Field name made lowercase.
+    responsibleslist = models.ForeignKey('Responsibleslist', models.DO_NOTHING, db_column='ResponsiblesList_id')  # Field name made lowercase.
+    emailaddr = models.CharField(db_column='EmailAddr', unique=True, max_length=250)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'ResponsibleEmail'
+
+
+class Responsibletel(models.Model):
+    phoneno = models.CharField(db_column='PhoneNo', max_length=25, db_comment='Номер телефона')  # Field name made lowercase.
+    typetel = models.ForeignKey('Responsibletypetel', models.DO_NOTHING, db_column='TypeTel_id', blank=True, null=True, db_comment='ResponsibleTypeTel.TypeTel_id')  # Field name made lowercase.
+    responsibleslist = models.ForeignKey('Responsibleslist', models.DO_NOTHING, db_column='ResponsiblesList_id')  # Field name made lowercase.
+    responsibletel_id = models.AutoField(db_column='ResponsibleTel_id', primary_key=True)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'ResponsibleTel'
+        db_table_comment = 'Список телефонов ответственног'
+
+
+class Responsibleteldescription(models.Model):
+    responsible = models.OneToOneField('Responsibles', models.DO_NOTHING, db_column='Responsible_id', primary_key=True)  # Field name made lowercase. The composite primary key (Responsible_id, ResponsibleTel_id) found, that is not supported. The first column is selected.
+    responsibletel = models.ForeignKey(Responsibletel, models.DO_NOTHING, db_column='ResponsibleTel_id')  # Field name made lowercase.
+    description = models.CharField(db_column='Description', max_length=100, blank=True, null=True)  # Field name made lowercase.
+    firealarm = models.BooleanField(db_column='FireAlarm', blank=True, null=True)  # Field name made lowercase.
+    clientinfosms = models.BooleanField(db_column='ClientInfoSms', blank=True, null=True)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'ResponsibleTelDescription'
+        unique_together = (('responsible', 'responsibletel'),)
+
+
+class Responsibletypetel(models.Model):
+    typetel_id = models.SmallAutoField(db_column='TypeTel_id', primary_key=True, db_comment='ID')  # Field name made lowercase.
+    typetel = models.CharField(db_column='TypeTel', max_length=50, db_comment='Тип телефона')  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'ResponsibleTypeTel'
+        db_table_comment = 'Типы телефонов'
+
+
+class Responsibles(models.Model):
+    responsible_id = models.AutoField(db_column='Responsible_id', primary_key=True, db_comment='ID')  # Field name made lowercase.
+    panel = models.ForeignKey(Groups, models.DO_NOTHING, db_comment='Groups.Panel_id')
+    group_field = models.ForeignKey(Groups, models.DO_NOTHING, db_column='Group_', related_name='responsibles_group_field_set', db_comment='Groups.Group_')  # Field name made lowercase. Field renamed because it ended with '_'.
+    responsible_number = models.IntegerField(db_column='Responsible_Number', db_comment='Порядковый номер')  # Field name made lowercase.
+    responsibleslist = models.ForeignKey('Responsibleslist', models.DO_NOTHING, db_column='ResponsiblesList_id')  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'Responsibles'
+        unique_together = (('panel', 'group_field', 'responsibleslist'),)
+        db_table_comment = 'Ответственные лица'
+
+
+class Responsibleslist(models.Model):
+    responsibleslist_id = models.AutoField(db_column='ResponsiblesList_id', primary_key=True)  # Field name made lowercase.
+    responsible_name = models.CharField(db_column='Responsible_Name', max_length=100)  # Field name made lowercase.
+    responsible_address = models.CharField(db_column='Responsible_Address', max_length=500, blank=True, null=True)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'ResponsiblesList'
+
+
+class ResponsiblesTelBackupTbl(models.Model):
+    responsible_id = models.IntegerField(db_column='Responsible_id')  # Field name made lowercase.
+    phoneno = models.CharField(db_column='PhoneNo', max_length=25)  # Field name made lowercase.
+    typetel_id = models.SmallIntegerField(db_column='TypeTel_id', blank=True, null=True)  # Field name made lowercase.
+    description = models.CharField(db_column='Description', max_length=100, blank=True, null=True)  # Field name made lowercase.
+    firealarm = models.BooleanField(db_column='FireAlarm', blank=True, null=True)  # Field name made lowercase.
+    clientinfosms = models.BooleanField(db_column='ClientInfoSms')  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'Responsibles_Tel_backup_tbl'
+
+
+class ResponsiblesBackupTbl(models.Model):
+    responsible_id = models.IntegerField(db_column='Responsible_id')  # Field name made lowercase.
+    panel_id = models.CharField(max_length=15)
+    group_field = models.IntegerField(db_column='Group_')  # Field name made lowercase. Field renamed because it ended with '_'.
+    responsible_name = models.CharField(db_column='Responsible_Name', max_length=100, blank=True, null=True)  # Field name made lowercase.
+    responsible_number = models.IntegerField(db_column='Responsible_Number')  # Field name made lowercase.
+    responsible_adress = models.CharField(db_column='Responsible_Adress', max_length=1000, blank=True, null=True)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'Responsibles_backup_tbl'
 
 class Serviceorganization(models.Model):
     id = models.AutoField(db_column='ID', primary_key=True)  # Field name made lowercase.
@@ -351,6 +485,16 @@ class Typecode(models.Model):
         managed = False
         db_table = 'TypeCode'
 
+class Typedevices(models.Model):
+    device_id = models.AutoField(db_column='Device_id', primary_key=True, db_comment='ID')  # Field name made lowercase.
+    typedevice = models.CharField(db_column='TypeDevice', unique=True, max_length=200, db_comment='Тип ППК')  # Field name made lowercase.
+    usealarmdelay = models.BooleanField(db_column='UseAlarmDelay', blank=True, null=True)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'TypeDevices'
+        db_table_comment = 'Типы ППК'
+
 class Zones(models.Model):
     panel = models.OneToOneField(Groups, models.DO_NOTHING, db_column='Panel_id', primary_key=True, db_comment='Groups.Panel_id')  # Field name made lowercase. The composite primary key (Panel_id, Zone, Group_) found, that is not supported. The first column is selected.
     zone = models.IntegerField(db_column='Zone', db_comment='Номер')  # Field name made lowercase.
@@ -370,4 +514,17 @@ class Zones(models.Model):
         db_table = 'Zones'
         unique_together = (('panel', 'zone', 'group_field'),)
         db_table_comment = 'Шлейфы'
-    
+
+class Engineers(models.Model):
+    engineer_id = models.AutoField(primary_key=True, db_comment='ID')
+    engineer_name = models.CharField(unique=True, max_length=200, db_comment='ФИО инженера')
+    ip = models.CharField(db_column='IP', max_length=15, blank=True, null=True, db_comment='IP адрес')  # Field name made lowercase.
+    work_panel_id = models.CharField(db_column='Work_panel_id', max_length=15, blank=True, null=True, db_comment='Номер объекта в стендах, на ко')  # Field name made lowercase.
+    orlanpairnumber = models.SmallIntegerField(db_column='OrlanPairNumber', blank=True, null=True, db_comment='Номер пары GPRS Орланов, на ко')  # Field name made lowercase.
+    carpanel = models.ForeignKey(Panel, models.DO_NOTHING, db_column='CarPanel_id', blank=True, null=True, db_comment='Номер объекта машины инженера')  # Field name made lowercase.
+    #mobileuser = models.ForeignKey(Mobileuser, models.DO_NOTHING, db_column='mobileUser_id', blank=True, null=True)  # Field name made lowercase.
+
+    class Meta:
+        managed = False
+        db_table = 'engineers'
+        db_table_comment = 'Ответственные инженеры' 

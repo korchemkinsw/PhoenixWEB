@@ -1,5 +1,3 @@
-import datetime
-
 from django.db import models
 
 class Archive(models.Model):
@@ -25,9 +23,8 @@ class Archive(models.Model):
     managed = False
     app_label = 'pult4db_archives'
 
-def get_today_date_stamp():
-  date_today = str(datetime.date.today())
-  date_stamp = date_today.split('-', 2)[0] + date_today.split('-', 2)[1] + '01'
+def get_date_stamp(date):
+  date_stamp = date.split('-', 2)[0] + date.split('-', 2)[1] + '01'
   return date_stamp
 
 def get_archive_model(date_stamp):
