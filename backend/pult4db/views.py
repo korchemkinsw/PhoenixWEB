@@ -8,7 +8,7 @@ from django.core.cache import cache
 from rest_framework import generics
 from .models import Code, Company, Panel, Groups, Groupresponse, Zones
 from pult4db_archives.models import get_date_stamp, get_archive_model, Archive
-from .serializers import ListCompanySerializer, DetailCompanySerializer, CompanyEventsSerializer, DetailGroupSerializer, ListGroupResponseSerializer
+from .serializers import MinCompanySerializer, MinPanelSerializer, ListCompanySerializer, DetailCompanySerializer, CompanyEventsSerializer, DetailGroupSerializer, ListGroupResponseSerializer
 
 def stream_company(request):
   def generate():
@@ -100,9 +100,13 @@ def stream_events(request, company_id):
   response = StreamingHttpResponse(generate(), content_type="application/jsonl; charset=utf-8")
   return response
 
+class ListPanels(generics.ListAPIView):
+  queryset = Panel.objects.using('pult4db').all().exclude(panel_id__startswith = '*')
+  serializer_class = MinPanelSerializer
+
 class ListCompany(generics.ListAPIView):
   queryset = Company.objects.using('pult4db').all().exclude(company_id__startswith = '*')
-  serializer_class = ListCompanySerializer
+  serializer_class = MinCompanySerializer
 
 class DetailCompany(generics.RetrieveAPIView):
   queryset = Company.objects.using('pult4db').all().exclude(company_id__startswith = '*')

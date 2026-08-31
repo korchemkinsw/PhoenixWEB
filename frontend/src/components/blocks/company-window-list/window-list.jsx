@@ -4,7 +4,7 @@ import SearchForm from "/src/components/blocks/search-min/search-min";
 import { StyledRow, StyledWrapper, StyledHead } from "./styles";
 import api from "/src/api";
 
-export default function WindowList ({companyList, company, setCompany}) {
+export default function WindowList ({companyList, panels, company, setCompany}) {
   const [q, setQ] = useState("")
   const [select, setSelect] = useState()
   const listRef = useRef(null)
@@ -22,25 +22,29 @@ export default function WindowList ({companyList, company, setCompany}) {
   const rowsOb = new Array(
     list.length
     ).fill(null).map((_, index) => {
-    return(
-      <StyledRow 
-        key={index} 
-        onClick={
-          () => {
-            list[index].company_id !== company && setCompany(list[index].company_id)
-            select === index ? setSelect():setSelect(index)
+      const panel = panels.find(panel => panel.panel_id===list[index].company_id.split('#',1)[0])
+      return(
+        <StyledRow 
+          key={index} 
+          onClick={
+            () => {
+              list[index].company_id !== company && setCompany(list[index].company_id)
+              select === index ? setSelect():setSelect(index)
+            }
           }
-        }
-        className={list[index].company_id === company ? "select":""}
-      >
-        <span className={list[index].test ? "test" : list[index].disabled ? "disabled" : "act"}>  </span>
-        <span>{list[index].company_id.split('#',2)[0]}</span>
-        <span>{list[index].company_id.split('#',2)[1]}</span>
-        <span>{list[index].companyname}</span>
-        <span>{list[index].address}</span>
-      </StyledRow>
-    )
-  })
+          className={list[index].company_id === company ? "select":""}
+        >
+          <span className={
+            panel.testpanel ? "test" : panel.disabled ? "disabled" : "act"
+            }>  </span>
+          <span>{list[index].company_id.split('#',2)[0]}</span>
+          <span>{list[index].company_id.split('#',2)[1]}</span>
+          <span>{list[index].companyname}</span>
+          <span>{list[index].address}</span>
+        </StyledRow>
+      )
+    }
+  )
 
   return (
     <StyledWrapper>

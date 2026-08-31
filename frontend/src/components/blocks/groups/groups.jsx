@@ -9,7 +9,6 @@ export default function Groups({card}) {
   const [group, setGroup] = useState("")
   const [error, setError] = useState(null);
   useEffect(() => {card.groups && card.groups.length && api.getDetailGroup(setGroup, setError, start)},[])
-  
   return (
     <StyledWrapper>
       <StyledGroups>

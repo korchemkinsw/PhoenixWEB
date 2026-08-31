@@ -13,6 +13,16 @@ from pult4db_archives.models import get_date_stamp, get_archive_model
 from pult4db_archives.serializers import EventsListSerializer
 from phoenix.settings import IMAGE_PATCH
 
+class MinCompanySerializer(serializers.ModelSerializer):
+  class Meta:
+    model = Company
+    fields = ('company_id','companyname', 'address')
+
+class MinPanelSerializer(serializers.ModelSerializer):
+  class Meta:
+    model = Panel
+    fields = ('panel_id', 'disabled', 'testpanel')
+
 class ListCompanySerializer(serializers.ModelSerializer):
   test = serializers.SerializerMethodField()
   disabled = serializers.SerializerMethodField()
