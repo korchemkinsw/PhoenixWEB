@@ -9,8 +9,8 @@ export default function ObjctsInfoPage({companyList, panels}) {
  
   return (
     <StyledWrapper>
-      {panels && panels.length && <WindowList companyList={companyList} panels={panels} company={company} setCompany={setCompany} />}
-      {company && company.length && <ObjectInfo company = {company} setCompany = {setCompany} />}
+      <WindowList companyList={companyList} panels={panels} company={company} setCompany={setCompany} />
+      {company && company.length ? <ObjectInfo company = {company} setCompany = {setCompany} />:<div/>}
     </StyledWrapper>
   )
 }

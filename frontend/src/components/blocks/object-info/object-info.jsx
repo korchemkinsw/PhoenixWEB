@@ -11,7 +11,7 @@ export default function ObjectInfo({company, setCompany}) {
   return(
     <StyledWrapper>
       <StyledButtonWrap>
-        <Button onClick={() => setCompany("")} />
+        <Button onClick={() => setCompany("")} styleButton ="close" />
       </StyledButtonWrap>
       {
         card && 

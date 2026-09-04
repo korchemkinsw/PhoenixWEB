@@ -40,11 +40,11 @@ export default function GroupInfo ({card, currentGroup}) {
       }
       { 
         currentGroup.pictures && item==="pictures" && 
-        <Images images={currentGroup.pictures} /> 
+        <Images images={currentGroup.pictures} big={true} /> 
       }
       { 
         card.photos && item==="photos" && 
-        <Images images={card.photos} /> 
+        <Images images={card.photos} big={true} /> 
       }
       {
         item==="events" &&

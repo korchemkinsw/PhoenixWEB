@@ -49,11 +49,28 @@ export const StyledGroupsItem = styled.li`
   gap: 5px;
   cursor: pointer;
   span.disabled {
-    background-color: red;
+    background-color: white;
+        border: 2px solid red;
+        :before {
+          content: "";
+          display: block;
+          position: relative;
+          left: 0;
+          right: 0;
+          margin: auto;
+          width: 4px;
+          height: 4px;
+          background-color: white;
+          box-shadow: 14px 14px 0 10px red, -14px 14px 0 10px red, -14px -14px 0 10px red, 14px -14px 0 10px red;
+          rotate: 45deg;
+        }
   }
   span:nth-child(1) {
     display: flex;
-    width: 25px;
+    width: 20px;
+    height: 20px;
+    margin: auto;
+    border-radius: 50%;
     overflow: hidden;
   }
   span:nth-child(2) {

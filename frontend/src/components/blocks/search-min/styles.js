@@ -23,4 +23,6 @@ export const StyledSearch = styled.form`
 export const StyledButtonWrapper = styled.div`
   width: 25px;
   height: 25px;
+  padding: 0;
+  margin: 0;
   `

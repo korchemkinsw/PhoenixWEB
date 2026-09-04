@@ -1,11 +1,18 @@
 import styled from "styled-components";
 
 export const StyledImageBlock = styled.div`
-  width: 100%;
+  width: ${(props)=>props.big?'930px':'100%'};
   heigth: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+  overflow-y: ${(props)=>props.big&&'scroll'};
+  margin-left: ${(props)=>props.big&&'auto'};
+  margin-right: ${(props)=>props.big&&'auto'};
+  img {
+    width: ${(props)=>props.big&&'300px'};
+    height: ${(props)=>props.big&&'300px'};
+  }
 `
 
 export const StyledBigImage = styled.div`

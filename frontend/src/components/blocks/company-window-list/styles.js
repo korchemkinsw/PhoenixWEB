@@ -7,16 +7,13 @@ export const StyledRow = styled.div`
     height: 25px;
     gap: 5px;
     cursor: pointer;
-    span.test {
-      background-color: blue;
-      }
-    span.disabled {
-      background-color: red;
-      }
     span:nth-child(1) {
       display: flex;
       flex-wrap: nowrap;
-      width: 25px;
+      width: 20px;
+      height: 15px;
+      margin: auto;
+      border-radius: 50%;
       overflow: hidden;
       }
     span:nth-child(2) {
@@ -39,6 +36,39 @@ export const StyledRow = styled.div`
       display: flex;
       flex-wrap: nowrap;
       overflow: hidden;
+      }
+      span.test {
+        background-color: white;
+        border: 2px solid blue;
+        :before {
+          content: "S";
+          display: block;
+          position: relative;
+          left: 0;
+          right: 0;
+          margin: auto;
+          line-height: 16px;
+          font-size: 16px;
+          font-weight: bold;
+          }
+        }
+      span.disabled {
+        height: 20px;
+        background-color: white;
+        border: 2px solid red;
+        :before {
+          content: "";
+          display: block;
+          position: relative;
+          left: 0;
+          right: 0;
+          margin: auto;
+          width: 4px;
+          height: 4px;
+          background-color: white;
+          box-shadow: 14px 14px 0 10px red, -14px 14px 0 10px red, -14px -14px 0 10px red, 14px -14px 0 10px red;
+          rotate: 45deg;
+        }
       }
     `;
 

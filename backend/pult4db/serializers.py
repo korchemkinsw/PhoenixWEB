@@ -10,7 +10,6 @@ from .models import (
   Typedevices, Zones
   )
 from pult4db_archives.models import get_date_stamp, get_archive_model
-from pult4db_archives.serializers import EventsListSerializer
 from phoenix.settings import IMAGE_PATCH
 
 class MinCompanySerializer(serializers.ModelSerializer):
@@ -207,11 +206,15 @@ class PanelSerializer(serializers.ModelSerializer):
 
 class CentralSerializer(serializers.ModelSerializer):
   device = serializers.SerializerMethodField()
+  lasttest = serializers.SerializerMethodField()
 
   def get_device(self, obj):
     if obj.device:
       return Typedevices.objects.using('pult4db').get(device_id = obj.device.device_id).typedevice
     return ''
+  
+  def get_lasttest(self, obj):
+    return str(obj.lasttest)
   
   class Meta:
     model = Central
@@ -251,30 +254,6 @@ class DetailCompanySerializer(serializers.ModelSerializer):
   class Meta:
     model = Company
     fields = ('company_id', 'companyname', 'address', 'telephones', 'director', 'director2', 'groups', 'panel', 'central', 'photos')
-
-class CompanyEventsSerializer(serializers.ModelSerializer):
-  events = serializers.SerializerMethodField()
-
-  def get_events(self, obj):
-    end_date = self.context['request'].query_params.get('end_date')
-    start_date = self.context['request'].query_params.get('start_date')
-    end_stamp = get_date_stamp(end_date)
-    start_stamp = get_date_stamp(start_date)
-    Events = get_archive_model(end_stamp)
-    events = Events.objects.using(
-      'archives'
-      ).filter(
-      panel_id=obj.company_id.split('#',1)[0]
-      ).filter(
-      date_key__gte=int(start_date.replace('-',''))
-      ).filter(
-      date_key__lte=int(end_date.replace('-',''))
-      )
-    return EventsListSerializer(events, many=True).data
-
-  class Meta:
-    model = Company
-    fields = ('company_id', 'events')
 
 class AlertGroupSerializer(serializers.ModelSerializer):
   company_id = serializers.SerializerMethodField()

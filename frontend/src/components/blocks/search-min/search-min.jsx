@@ -1,4 +1,4 @@
-import React, {useState } from "react";
+import React, { useState, useEffect } from "react";
 import Button from "/src/components/ui/button/button"
 import { StyledSearch, StyledButtonWrapper } from "./styles";
 
@@ -7,7 +7,7 @@ export default function SearchForm ({find, setFind}) {
   const handleChange = (event) => {
     setFindQ(event.target.value)
   }
-  
+  useEffect(() => {setFindQ(find)},[find])
   return (
     <StyledSearch>
       <label>
@@ -24,10 +24,10 @@ export default function SearchForm ({find, setFind}) {
         <Button 
           onClick={
             () => {
-              findQ === find && setFindQ("")
-              setFind(findQ)
+              findQ === find ? setFind(""):setFind(findQ)
               }
             }
+          styleButton = {findQ === "" ? "default":findQ === find ? "erase":"search"}
           />
       </StyledButtonWrapper>
     </StyledSearch>

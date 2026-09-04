@@ -16,7 +16,7 @@ export default function ObjctsInfoLayer() {
     <StyledWrapper>
       <Header />
       <ObjctsInfoPage companyList={companyList} panels={panels} />
-      <StyledCounter>Объектов: {companyList.length}</StyledCounter>
+      <StyledCounter>объектов: {companyList.length} / панелей: {panels.length}</StyledCounter>
       <Footer />
     </StyledWrapper>
   )

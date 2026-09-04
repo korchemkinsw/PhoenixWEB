@@ -24,11 +24,11 @@ export default function EventsList({data}) {
       >
         <span>{data[index].line}</span>
         <span>
-          {data[index].timeevent.split('T',2)[0].split('-',3)[2]}/
-          {data[index].timeevent.split('T',2)[0].split('-',3)[1]}/
-          {data[index].timeevent.split('T',2)[0].split('-',3)[0]}
+          {data[index].timeevent.split(' ',2)[0].split('-',3)[2]}/
+          {data[index].timeevent.split(' ',2)[0].split('-',3)[1]}/
+          {data[index].timeevent.split(' ',2)[0].split('-',3)[0]}
         </span>
-        <span>{data[index].timeevent.split('T',2)[1].split('+',1)[0]}</span>
+        <span>{data[index].timeevent.split(' ',2)[1].split('+',1)[0]}</span>
         <span>{data[index].code}</span>
         <span>{data[index].typecode}</span>
         <span>{data[index].group_field}</span>

@@ -3,8 +3,12 @@ from .models import Archive
 from pult4db.models import Code, Zones
 
 class EventsListSerializer(serializers.ModelSerializer):
+  timeevent = serializers.SerializerMethodField()
   typecode = serializers.SerializerMethodField()
   message = serializers.SerializerMethodField()
+
+  def get_timeevent(self, obj):
+    return str(obj.timeevent)
 
   def get_typecode(self, obj):
     try:

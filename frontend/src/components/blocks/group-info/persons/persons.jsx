@@ -17,7 +17,7 @@ export default function Persons({persons}) {
         persons.length ? 
           <StyledList className="person">
             {
-              persons.map(
+              persons.sort((a, b) => a.responsible_number - b.responsible_number).map(
                 (person, index) => (
                   <StyledPerson key={index}>
                     <span>{person.responsible_number}</span>

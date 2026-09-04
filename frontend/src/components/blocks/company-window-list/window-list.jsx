@@ -22,7 +22,7 @@ export default function WindowList ({companyList, panels, company, setCompany}) 
   const rowsOb = new Array(
     list.length
     ).fill(null).map((_, index) => {
-      const panel = panels.find(panel => panel.panel_id===list[index].company_id.split('#',1)[0])
+      const panel = panels&&panels.length?panels.find(panel => panel.panel_id===list[index].company_id.split('#',1)[0]):" "
       return(
         <StyledRow 
           key={index} 

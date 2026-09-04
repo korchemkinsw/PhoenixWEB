@@ -11,6 +11,9 @@ export const GlobalStyle = createGlobalStyle`
     }
     
   body {
+    font-family: Tachoma,sans-serif;
+    font-size: 16px;
+    line-height: 25px;
     position: relative;
     margin-left: auto;
     margin-right: auto;
