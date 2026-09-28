@@ -35,7 +35,7 @@ export default function EventsCompanyList({company_id}) {
           <input type="date" value={end} onChange={changeEnd}></input>
         </lsbel>
         <StyledButtonWrapper>
-          <Button onClick={() => {
+          <Button styleButton = "search" onClick={() => {
             api.getEventsCompany(setEvents, setError, `?panel=${company_id.split('&',1)[0]}&start_date=${start}&end_date=${end}`)
           }} />
         </StyledButtonWrapper>

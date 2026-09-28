@@ -13,7 +13,7 @@ import {
   StyledHeadPhoto, 
   } from "./styles";
 
-export default function ResponseCard ({company}) {  
+export default function ResponseCard ({company}) {
   const [isCopied, setIsCopied] = useState(false);
   const onCopyText = () => {
     setIsCopied(true);
@@ -34,14 +34,18 @@ export default function ResponseCard ({company}) {
         {
           company.latitude && company.longtitude && 
           <p>
-            <span>GPS:</span>
-            <span>{company.latitude} {company.longtitude}</span>
+            <a href={`yandexnavi://build_route_on_map?lat_to=${company.latitude}&lon_to=${company.longtitude}`}>GPS:</a>
+            <span onClick={() => window.open(`https://yandex.ru/maps/?pt=${company.longtitude},${company.latitude}&z=17`)}>
+              {company.latitude} {company.longtitude}
+            </span>
             <CopyToClipboard text={`${company.latitude} ${company.longtitude}`} onCopy={onCopyText}>
               <button style={{'margin-left':'10px'}}>copyGPS</button>
             </CopyToClipboard>
+            
           </p>
         }
       </StyledGPS>
+
       {
         company.operatorprompt && company.operatorprompt.length && 
         <StyledHeadInfo>

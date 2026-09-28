@@ -9,28 +9,51 @@ export const StyledImageBlock = styled.div`
   overflow-y: ${(props)=>props.big&&'scroll'};
   margin-left: ${(props)=>props.big&&'auto'};
   margin-right: ${(props)=>props.big&&'auto'};
-  img {
-    width: ${(props)=>props.big&&'300px'};
-    height: ${(props)=>props.big&&'300px'};
-  }
 `
 
 export const StyledBigImage = styled.div`
   position: absolute;
+  width: 100vw;
+  height: 100vh;
   top: 0;
   left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background-color: ivory;
+`
+
+export const StyledImageFrame = styled.div`
+  max-width: fit-content;
+  width: 100%;
+  max-height: ${(props)=>props.big?"70vh":"100vh"};
+  height: ${(props)=>props.big?"70%":"100%"};
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: ${(props)=>props.big&&"140px"};
   img {
-    width: 100vw;
-    height: 100vh;
     object-fit: contain;
+    max-height: 100%;
+    max-width: 100%;
   }
-  button {
-    position: absolute;
-    top: 5px;
-    right: 5px;
+`
+
+export const StyledButton = styled.div`
+  position: relative;
+  top: 30px;
+  margin-left: auto;
+  display: flex;
+  span {
     width: 30px;
     height: 30px;
-    font-size: 24px;
   }
+`
+
+export const StyledBullets = styled.div`
+  position: relative;
+  bottom: 30px;
 `

@@ -17,9 +17,9 @@ export default function EventsList({data}) {
         key={index}
         type={
           data[index].code.includes("E1") ? "alarm" :
-          data[index].typecode.includes("Восстановление") ? "restore" :
-          data[index].typecode.includes("Постановка") ? "arm" :
-          data[index].typecode.includes("Снятие") ? "disarm" : "default"
+          data[index].typecode.toLowerCase().includes("восстановление") ? "restore" :
+          data[index].typecode.toLowerCase().includes("постановка") ? "arm" :
+          data[index].typecode.toLowerCase().includes("снятие") ? "disarm" : "default"
         }
       >
         <span>{data[index].line}</span>

@@ -18,7 +18,7 @@ export const StyledCardHead = styled.div`
 `
 
 export const StyledAccount = styled.p`
-  font-size: 28px;
+font-size: 24px;
   font-weight: bold;
   margin: auto;
   width: 100px;
@@ -26,10 +26,13 @@ export const StyledAccount = styled.p`
   text-align: center;
 `
 
-export const StyledCompany = styled.p`
+export const StyledCompany = styled.pre`
+  font-size: 20px;
   font-weight: bold;
   margin-top: auto;
   margin-bottom: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 `
 
 export const StyledAddress = styled.p`
@@ -51,8 +54,14 @@ export const StyledGPS = styled.p`
       margin-top: auto;
       margin-bottom: auto;
     }
-    span:nth-of-type(1) {
-      font-weight: bold;
+    a {
+      text-decoration: none;
+      color: inherit;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+    span {
+      cursor: pointer;
     }
   }
   button {
@@ -73,8 +82,11 @@ export const StyledHeadInfo = styled.p`
   }
 `
 
-export const StyledInfo = styled.textarea`
-  height: 120px;
+export const StyledInfo = styled.pre`
+  height: auto;
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 5px;
 `
 
 export const StyledHeadPhoto = styled.p`
