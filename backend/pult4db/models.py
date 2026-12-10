@@ -323,18 +323,7 @@ class Panel(models.Model):
     partial = models.CharField(db_column='Partial', max_length=500, blank=True, null=True, db_comment='Частичные отключения')  # Field name made lowercase.
     latitude = models.CharField(db_column='Latitude', max_length=20, blank=True, null=True, db_comment='GPS координаты - Широта')  # Field name made lowercase.
     longtitude = models.CharField(db_column='Longtitude', max_length=20, blank=True, null=True, db_comment='GPS координаты - Долгота')  # Field name made lowercase.
-    isgpsconfirm = models.BooleanField(db_column='isGPSConfirm', db_comment='GPS координаты подтверждены')  # Field name made lowercase.
-    complasteditgps = models.CharField(db_column='CompLastEditGPS', max_length=70, blank=True, null=True, db_comment='Имя компьютера, на котором изм')  # Field name made lowercase.
-    engine = models.BooleanField(db_column='Engine', db_comment='Для подвижного объекта состоян')  # Field name made lowercase.
-    track = models.IntegerField(db_column='Track', db_comment='vwPanelMobileGPS.TrackID')  # Field name made lowercase.
-    isalwayssendgps = models.BooleanField(db_column='isAlwaysSendGPS', db_comment='Объект постоянно шлет GPS коор')  # Field name made lowercase.
-    movable_object = models.BooleanField(db_column='Movable_Object', db_comment='1 - подвижный объект')  # Field name made lowercase.
-    panel_type = models.SmallIntegerField(db_column='Panel_type', db_comment='1 - пожарный объект')  # Field name made lowercase.
     pult_id = models.IntegerField(db_column='Pult_id', blank=True, null=True, db_comment='Pults.Pult_id')  # Field name made lowercase.
-    username = models.CharField(db_column='UserName', max_length=200, blank=True, null=True, db_comment='Имя пользователя, который изме')  # Field name made lowercase.
-    regionid = models.IntegerField(db_column='RegionID', blank=True, null=True, db_comment='RegionsTable.RegionID')  # Field name made lowercase.
-    iscontactidredirect = models.BooleanField(db_column='IsContactIDRedirect')  # Field name made lowercase.
-    contactidobjectnumber = models.CharField(db_column='ContactIDObjectNumber', max_length=15, blank=True, null=True)  # Field name made lowercase.
 
     class Meta:
         managed = False
@@ -403,6 +392,9 @@ class Responsibletypetel(models.Model):
         managed = False
         db_table = 'ResponsibleTypeTel'
         db_table_comment = 'Типы телефонов'
+
+    def __str__(self):
+        return self.typetel
 
 
 class Responsibles(models.Model):
@@ -494,6 +486,9 @@ class Typedevices(models.Model):
         managed = False
         db_table = 'TypeDevices'
         db_table_comment = 'Типы ППК'
+
+    def __str__(self):
+        return self.typedevice
 
 class Zones(models.Model):
     panel = models.OneToOneField(Groups, models.DO_NOTHING, db_column='Panel_id', primary_key=True, db_comment='Groups.Panel_id')  # Field name made lowercase. The composite primary key (Panel_id, Zone, Group_) found, that is not supported. The first column is selected.

@@ -17,12 +17,11 @@ export default function Images ({images, ...props}) {
     Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 150 && deltaX > 0 ? setCurrent(next) : setCurrent(prev);
     Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 150 && setCurrent(9)
   }
-
   return (
     <StyledImageBlock {...props}>
       {
         images && images.length ? images.map((image, index) =>(
-          <img src={image.url} alt={`Photo${index}`} width={props.big?"230":"100"} height={props.big?"230":"100"} onClick={() => setCurrent(index)}/>
+          <img key={image.url} src={image.url} alt={`Photo${index}`} width={props.big?"230":"100"} height={props.big?"230":"100"} onClick={() => setCurrent(index)}/>
         )):<div />
       }
       {

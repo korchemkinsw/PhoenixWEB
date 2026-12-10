@@ -6,7 +6,7 @@ class Api {
 
   getCompanyList(setList, setPanels, setError, arg) {
     return fetch(
-      `/phoenix/company${arg}`,
+      `/web_api/panels/`,
       {
         method: 'GET',
       })
@@ -17,11 +17,11 @@ class Api {
         throw new Error(`${response.status} - ${response.statusText}`)
       })
       .then((response) => response.json())
-      .then((data) => setList(data))
+      .then((data) => setPanels(data))
       .then((error) => setError(error))
       .then(() => {
         fetch(
-          `/phoenix/panels${arg}`,
+          `/web_api/company${arg}`,
           {
             method: 'GET',
           })
@@ -32,31 +32,14 @@ class Api {
             throw new Error(`${response.status} - ${response.statusText}`)
           })
           .then((response) => response.json())
-          .then((data) => setPanels(data))
+          .then((data) => setList(data))
           .then((error) => setError(error))
       })
     }
 
-  getGroupsCompanyList(setList, setError, company_id) {
-    return fetch(
-      `/phoenix/company/groups/${company_id}/`,
-      {
-        method: 'GET',
-      })
-      .then((response) => {
-        if (response.ok) {
-          return response;
-        }
-        throw new Error(`${response.status} - ${response.statusText}`)
-      })
-      .then((response) => response.json())
-      .then((data) => setList(data))
-      .then((error) => setError(error));
-    }
-
   getDetailCompany(setCard, setError, company_id) {
     return fetch(
-      `/phoenix/company/detail/${company_id}/`,
+      `/web_api/company/${company_id}/`,
       {
         method: 'GET',
       })
@@ -71,26 +54,9 @@ class Api {
       .then((error) => setError(error));
   }
 
-  getDetailGroup(setGroup, setError, group_id) {
+  getEventsCompany(setEvents, setError, setLoading, arg) {
     return fetch(
-      `/phoenix/company/groupdetail/${group_id}/`,
-      {
-        method: 'GET',
-      })
-      .then((response) => {
-        if (response.ok) {
-          return response;
-        }
-        throw new Error(`${response.status} - ${response.statusText}`)
-      })
-      .then((response) => response.json())
-      .then((data) => setGroup(data))
-      .then((error) => setError(error));
-  }
-
-  getEventsCompany(setEvents, setError, arg) {
-    return fetch(
-      `/phoenix/events/${arg}`,
+      `/web_api/events${arg}`,
       {
         method: 'GET',
       })
@@ -102,12 +68,12 @@ class Api {
       })
       .then((response) => response.json())
       .then((data) => setEvents(data))
+      .then(() => setLoading(false))
       .then((error) => setError(error));
   }
-
-  getResponseTeam(setTeams, setError) {
+  getGroupResponse(setGroupResponse, setError, arg) {
     return fetch(
-      '/phoenix/rrteams/',
+      `/web_api/groupresponse${arg}`,
       {
         method: 'GET',
       })
@@ -118,9 +84,59 @@ class Api {
         throw new Error(`${response.status} - ${response.statusText}`)
       })
       .then((response) => response.json())
-      .then((data) => setTeams(data))
+      .then((data) => setGroupResponse(data))
       .then((error) => setError(error));
-    }
-}
+  }
 
+  getZones(setZones, setError, arg) {
+    return fetch(
+      `/web_api/zones${arg}`,
+      {
+        method: 'GET',
+      })
+      .then((response) => {
+        if (response.ok) {
+          return response;
+        }
+        throw new Error(`${response.status} - ${response.statusText}`)
+      })
+      .then((response) => response.json())
+      .then((data) => setZones(data))
+      .then((error) => setError(error));
+  }
+
+  getResponsibles(setResponsibles, setError, arg) {
+    return fetch(
+      `/web_api/responsibles${arg}`,
+      {
+        method: 'GET',
+      })
+      .then((response) => {
+        if (response.ok) {
+          return response;
+        }
+        throw new Error(`${response.status} - ${response.statusText}`)
+      })
+      .then((response) => response.json())
+      .then((data) => setResponsibles(data))
+      .then((error) => setError(error));
+  }
+
+  getPictures(setPictures, setError, group) {
+    return fetch(
+      `/web_api/groups/${group}/`,
+      {
+        method: 'GET',
+      })
+      .then((response) => {
+        if (response.ok) {
+          return response;
+        }
+        throw new Error(`${response.status} - ${response.statusText}`)
+      })
+      .then((response) => response.json())
+      .then((data) => setPictures(data))
+      .then((error) => setError(error));
+  }
+}
 export default new Api(process.env.API_URL || 'http://localhost', { 'content-type': 'application/json' });

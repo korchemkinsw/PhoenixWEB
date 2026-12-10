@@ -11,7 +11,7 @@ export const StyledItem = styled.div`
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
-  height: auto;
+  height: 50%;
   font-size: 18px;
   span {
     width: 100%;
@@ -21,6 +21,11 @@ export const StyledItem = styled.div`
     font-weight: bold;
     justify-content: left;
     margin-bottom: 10px;
+  }
+  textarea {
+    height: 90%;
+    font-size: 16px;
+    margin-right: 10px;
   }
   ul {
     margin: 0;

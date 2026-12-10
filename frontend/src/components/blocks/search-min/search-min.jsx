@@ -2,12 +2,14 @@ import React, { useState, useEffect } from "react";
 import Button from "/src/components/ui/button/button"
 import { StyledSearch, StyledButtonWrapper } from "./styles";
 
-export default function SearchForm ({find, setFind}) {
+export default function SearchForm ({find, setFind, indexStart, setStart}) {
   const [findQ, setFindQ] = useState("")
   const handleChange = (event) => {
     setFindQ(event.target.value)
   }
   useEffect(() => {setFindQ(find)},[find])
+  useEffect(() => {setStart(0)},[find])
+  
   return (
     <StyledSearch>
       <label>

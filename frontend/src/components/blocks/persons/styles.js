@@ -27,10 +27,10 @@ export const StyledHead = styled.div`
     width: 150px;
   }
   span:nth-child(5){
-    width: 150px;
+    width: 300px;
   }
   span:nth-child(6){
-    width: 300px;
+    width: 150px;
   }
   span:nth-child(7){
     width: auto;
@@ -73,7 +73,7 @@ export const StyledPerson = styled.li`
     width: auto;
   }
   ul {
-    width: 300px;
+    width: 600px;
     height: auto;
     gap: 5px;
     overflow: hidden;
@@ -88,5 +88,8 @@ export const StyledPhone = styled.li`
   }
   span:nth-child(2){
     width: 150px;
+  }
+  span:nth-child(3){
+    width: 300px;
   }
   `

@@ -2,8 +2,9 @@ import React from "react";
 import { StyledWrapper, StyledItem, StyledAdditional } from "./styles";
 
 export default function Device ({central, additionalinfo}) {
-  const date = central.lasttest.split(' ',2)[0]
-  const time = central.lasttest.split(' ',2)[1].split('.',1)[0]
+
+  const date = central.lasttest !== "None" ? central.lasttest.split(' ',2)[0] : ' - - - '
+  const time = central.lasttest !== "None" ? central.lasttest.split(' ',2)[1].split('.',1)[0] : ' : '
   return (
     <StyledWrapper>
       <StyledItem><span>Передаваемый номер:</span>{central.central_id}</StyledItem>

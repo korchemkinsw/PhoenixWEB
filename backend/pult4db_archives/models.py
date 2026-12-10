@@ -23,11 +23,7 @@ class Archive(models.Model):
     managed = False
     app_label = 'pult4db_archives'
 
-def get_date_stamp(date):
-  date_stamp = date.split('-', 2)[0] + date.split('-', 2)[1] + '01'
-  return date_stamp
-
-def get_archive_model(date_stamp):
+def get_archive_model(table_name):
   class Archive(models.Model):
     event_id = models.IntegerField(db_column='Event_id', primary_key=True)  # Field name made lowercase.
     date_key = models.IntegerField(db_column='Date_Key')  # Field name made lowercase.
@@ -50,18 +46,18 @@ def get_archive_model(date_stamp):
     class Meta:
       managed = False
       app_label = 'pult4db_archives'
-      db_table = f'archive{date_stamp}'
+      db_table = table_name
 
     def __str__(self):
       return f'{self.panel_id} {self.code} {self.group_field} {self.zone} {self.timeevent}'
        
   return Archive
 
-def get_eventservice_model(date_stamp):
+def get_eventservice_model(table_name):
   class Eventservice(models.Model):
     service_id = models.AutoField(db_column='Service_id', primary_key=True)  # Field name made lowercase.
     namestate = models.CharField(db_column='NameState', max_length=60, blank=True, null=True)  # Field name made lowercase.
-    event = models.ForeignKey(get_archive_model(date_stamp), models.DO_NOTHING, db_column='Event_id')  # Field name made lowercase.
+    event = models.ForeignKey(get_archive_model(table_name), models.DO_NOTHING, db_column='Event_id')  # Field name made lowercase.
     computer = models.CharField(db_column='Computer', max_length=50)  # Field name made lowercase.
     operationtime = models.DateTimeField(db_column='OperationTime')  # Field name made lowercase.
     date_key = models.IntegerField(db_column='Date_Key')  # Field name made lowercase.
@@ -70,6 +66,6 @@ def get_eventservice_model(date_stamp):
 
     class Meta:
       managed = False
-      db_table = f'eventservice{date_stamp}'
+      db_table = table_name
   return Eventservice
   

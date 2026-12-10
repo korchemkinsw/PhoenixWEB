@@ -1,14 +1,7 @@
 import styled from "styled-components";
 
-export const StyledWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  wrap: nowrap;
-  owerflov: hidden;
-  `
 export const StyledGroups = styled.div`
-  width: 30%;
+  width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -18,9 +11,11 @@ export const StyledGroups = styled.div`
 
 export const StyledGroupsTitle = styled.p`
   display: flex;
-  margin: 5px;
-  margin-left: auto;
-  margin-right: auto;
+  align-items: end;
+  justify-content: center;
+  line-height: 50px;
+  margin: 0px;
+  margin-bottom: 16px;
   font-weight: bold;
   `
 
@@ -28,8 +23,6 @@ export const StyledGroupsList = styled.ul`
   padding-left: 10px;
   margin: 0;
   list-style: none;
-  width: 95%;
-  height: 100%;
   display: flex;
   wrap: nowrap;
   flex-direction: column;

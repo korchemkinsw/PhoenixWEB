@@ -5,7 +5,7 @@ export default function Card({card}) {
   const createdate = card.panel.createdate.split('T',1)[0]
   return (
     <StyledWrapper>
-      <StyledItem><span>Объекта №: </span>{card.company_id.split('#',1)[0]}</StyledItem>
+      <StyledItem><span>Объекта №: </span>{card.panel.panel_id}</StyledItem>
       <StyledItem><span>Район: </span>{card.panel.area}</StyledItem>
       <StyledItem><span>Мастер: </span>{card.panel.master}</StyledItem>
       <StyledItem><span>Пароль: </span>{card.panel.password_field}</StyledItem>

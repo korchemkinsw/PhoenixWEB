@@ -22,7 +22,7 @@ export default function Response({groupresponse, operatorprompt}) {
       </StyledItem>
       <StyledItem>
         <span>Инструкция по реагированию для оператора:</span>
-        {operatorprompt}
+        <textarea value={operatorprompt} readOnly />
       </StyledItem>
     </StyledWrapper>
   )

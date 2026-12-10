@@ -1,6 +1,18 @@
 import styled from "styled-components";
 
-export const StyledRow = styled.div`
+export const StyledList = styled.ul`
+  list-style: none;
+  margin-left: 10px;
+  margin-right:10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  li.select {
+    background-color: gainsboro;
+  };
+  `
+
+export const StyledRow = styled.li`
     display: grid;
     grid-template-columns: 25px 70px 35px 40% auto;
     width: 100%;

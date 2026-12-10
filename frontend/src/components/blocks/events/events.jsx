@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from "react";
 import EventsList from "./list/events-list";
 import Button from "/src/components/ui/button/button";
+import SysInfo from "/src/components/blocks/sysinfo/sysinfo";
 import { StyledWrapper, StyledForm, StyledButtonWrapper } from "./styles";
 import api from "/src/api";
 
@@ -21,26 +22,27 @@ export default function EventsCompanyList({company_id}) {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  useEffect(() => {api.getEventsCompany(setEvents, setError, `?panel=${company_id.split('&',1)[0]}&start_date=${start}&end_date=${end}`)},[])
+  useEffect(() => {api.getEventsCompany(setEvents, setError, setLoading, `?panel=${company_id.split('&',1)[0]}&start_date=${start}&end_date=${end}`)},[])
   
   return (
     <StyledWrapper>
       <StyledForm>
-        <lsbel>
+        <label>
           <span>События по обьекту с </span>
           <input type="date" value={start} onChange={changeStart}></input>
-        </lsbel>
-        <lsbel>
+        </label>
+        <label>
           <span> по </span>
           <input type="date" value={end} onChange={changeEnd}></input>
-        </lsbel>
+        </label>
         <StyledButtonWrapper>
           <Button styleButton = "search" onClick={() => {
-            api.getEventsCompany(setEvents, setError, `?panel=${company_id.split('&',1)[0]}&start_date=${start}&end_date=${end}`)
+            setLoading(true)
+            api.getEventsCompany(setEvents, setError, setLoading, `?panel=${company_id.split('&',1)[0]}&start_date=${start}&end_date=${end}`)
           }} />
         </StyledButtonWrapper>
       </StyledForm>
-      {events && events.length ? <EventsList data={events} />:<div />}
+      {events && events.length ? <EventsList data={events} /> : loading && <SysInfo message='Load...' />}
     </StyledWrapper>
   )
 }

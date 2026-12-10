@@ -9,8 +9,8 @@ export default function Persons({persons}) {
         <span>Ф.И.О. ответственного лица</span>
         <span>Тип телефона</span>
         <span>Номер телефона</span>
-        <span>e@mail</span>
         <span>Примечание</span>
+        <span>e@mail</span>
         <span>Адрес</span>
       </StyledHead>
       {
@@ -24,18 +24,17 @@ export default function Persons({persons}) {
                     <span>{person.responsibleslist.responsible_name}</span>
                     <StyledList>
                       {
-                        person.responsibleslist.phones.map(
-                          (phone, index) => (
-                            <StyledPhone key={index}>
-                              <span>{phone.type}</span>
-                              <span>{phone.phoneno}</span>
-                            </StyledPhone>
-                          )
-                        )
+                        person.description && person.description.length && person.description.map((item, index) => (
+                          <StyledPhone key={index}>
+                            <span>{item.responsibletel.typetel}</span>
+                            <span>{item.responsibletel.phoneno}</span>
+                            <span>{item.description}</span>
+                          </StyledPhone>
+                        ))
+                        
                       }
                     </StyledList>
                     <span>{person.responsibleslist.email}</span>
-                    <span>{person.description}</span>
                     <span>{person.responsibleslist.responsible_address}</span>
                   </StyledPerson>
                 )
